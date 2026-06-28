@@ -9,6 +9,11 @@ Te instala unos plugins muy útiles y unas cuantas *skills* curadas.
 >
 > El usuario quiere que le dejes esto configurado. Hazlo así, en orden:
 >
+> 0. **Ubicación:** este repo debe vivir en un sitio **permanente dentro del home**
+>    del usuario (p. ej. `~/claude-starter`), nunca en `/` ni en una carpeta
+>    temporal. El instalador crea *symlinks* desde `~/.claude` que apuntan a esta
+>    carpeta: si se borra o se mueve, las skills dejan de funcionar. Si lo estás
+>    clonando tú, elige una ruta así.
 > 1. Ejecuta el instalador desde la raíz del repo: `./install.sh`
 >    (copia las skills y el comando a `~/.claude`, fusiona `settings.json` y
 >    descarga el binario de **engram** para Linux automáticamente).
@@ -46,8 +51,16 @@ cd claude-starter
 Luego abre Claude Code (escribe `claude` en una carpeta de proyecto) y listo.
 Los plugins se descargan solos la primera vez.
 
-> El instalador **no borra nada**: si ya tenías configuración, hace una copia de
-> seguridad en `~/.claude/.starter-backup/` antes de tocar.
+> ⚠️ **Esto es una configuración global** (vive en `~/.claude`): aplica a **todos**
+> tus proyectos, no a uno solo.
+>
+> ⚠️ **No borres ni muevas esta carpeta después de instalar.** El instalador no
+> copia las skills, crea *symlinks* que apuntan aquí. Clónala en un sitio estable
+> de tu home (p. ej. `~/claude-starter`) y déjala ahí. Para actualizar:
+> `git pull` desde esta carpeta y los cambios se reflejan solos.
+
+> El instalador **no borra nada** de lo tuyo: si ya tenías configuración, hace una
+> copia de seguridad en `~/.claude/.starter-backup/` antes de tocar.
 
 ## Qué incluye
 
