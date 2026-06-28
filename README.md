@@ -59,6 +59,8 @@ Los plugins se descargan solos la primera vez.
 - **frontend-design** — criterio de diseño visual para construir interfaces.
 - **context7** — documentación actualizada de librerías (React, Next.js, Supabase…)
   en lugar de fiarse de la memoria del modelo.
+- **playwright** — Claude puede abrir tu app web en un navegador real, hacer clics,
+  rellenar formularios, sacar capturas y comprobar que algo funciona (tests E2E).
 - **engram** — memoria persistente. Claude recuerda decisiones, bugs y contexto
   entre sesiones, en lugar de empezar de cero cada vez. (Ver abajo: necesita un
   binario que el instalador intenta poner por ti.)
