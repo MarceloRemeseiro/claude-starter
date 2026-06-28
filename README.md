@@ -38,7 +38,7 @@ Te instala unos plugins muy útiles y unas cuantas *skills* curadas.
 ## Instalación
 
 ```bash
-git clone https://github.com/<TU-USUARIO>/claude-starter.git
+git clone https://github.com/MarceloRemeseiro/claude-starter.git
 cd claude-starter
 ./install.sh
 ```
