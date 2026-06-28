@@ -48,6 +48,19 @@ link_dir "$REPO/skills" "$CLAUDE/skills"
 link_dir "$REPO/commands" "$CLAUDE/commands"
 echo "==> skills y comandos enlazados"
 
+# 3) Binario de engram (memoria persistente). El plugin se activa solo, pero
+#    necesita este binario instalado. Best-effort: no detiene la instalación.
+if command -v engram >/dev/null 2>&1; then
+  echo "==> engram ya instalado ($(command -v engram))"
+elif [ "$(uname -s)" = "Darwin" ] && command -v brew >/dev/null 2>&1; then
+  echo "==> Instalando engram con brew..."
+  brew install gentleman-programming/tap/engram && echo "==> engram instalado" \
+    || echo "WARN: no se pudo instalar engram con brew; instálalo a mano (ver README)."
+else
+  echo "WARN: falta el binario 'engram' (la memoria persistente no funcionará hasta instalarlo)."
+  echo "      Mira la sección 'Memoria persistente' del README para tu sistema."
+fi
+
 echo
 echo "==> Listo. Abre Claude Code y:"
 echo "    - Escribe /help para ver los comandos."

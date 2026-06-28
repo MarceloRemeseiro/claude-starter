@@ -36,6 +36,9 @@ Los plugins se descargan solos la primera vez.
 - **frontend-design** — criterio de diseño visual para construir interfaces.
 - **context7** — documentación actualizada de librerías (React, Next.js, Supabase…)
   en lugar de fiarse de la memoria del modelo.
+- **engram** — memoria persistente. Claude recuerda decisiones, bugs y contexto
+  entre sesiones, en lugar de empezar de cero cada vez. (Ver abajo: necesita un
+  binario que el instalador intenta poner por ti.)
 
 **Skills** (en `skills/`):
 - **copywriting** — escribir/mejorar textos de marketing (landings, pricing, CTAs…).
@@ -63,10 +66,24 @@ git pull
 Como las skills están enlazadas (symlinks), se actualizan solas. Si cambia
 `settings.json`, vuelve a correr `./install.sh`.
 
+## Memoria persistente (engram)
+
+El plugin **engram** ya viene activado, pero necesita un binario instalado en tu
+sistema. El instalador lo intenta automáticamente en Mac (con Homebrew). Si no,
+instálalo a mano:
+
+- **Mac (Homebrew):**
+  ```bash
+  brew install gentleman-programming/tap/engram
+  ```
+- **Linux:** descarga el release `linux_amd64` desde
+  [github.com/Gentleman-Programming/engram/releases](https://github.com/Gentleman-Programming/engram/releases)
+  y déjalo en tu `PATH` (p. ej. `~/.local/bin/engram`, con permiso de ejecución).
+
+Comprueba que está con `engram --version`. La primera vez, engram crea su base de
+datos local en `~/.engram/` automáticamente — no tienes que configurar nada más.
+
 ## Notas
 
 - Esto es una base mínima y genérica, pensada para empezar. A medida que cojas
   soplo, añade tus propias skills en `skills/` y tus comandos en `commands/`.
-- ¿Quieres **memoria persistente** entre sesiones? Mira el plugin
-  [engram](https://github.com/Gentleman-Programming/engram) (requiere instalar
-  un binario aparte; no viene activado aquí para mantener el arranque simple).
