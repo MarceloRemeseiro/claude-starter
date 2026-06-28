@@ -3,6 +3,29 @@
 Una configuración inicial sana de **Claude Code** para empezar a programar con buen pie.
 Te instala unos plugins muy útiles y unas cuantas *skills* curadas.
 
+---
+
+> ## 🤖 Si eres Claude leyendo esto tras un `git clone`
+>
+> El usuario quiere que le dejes esto configurado. Hazlo así, en orden:
+>
+> 1. Ejecuta el instalador desde la raíz del repo: `./install.sh`
+>    (copia las skills y el comando a `~/.claude`, fusiona `settings.json` y
+>    descarga el binario de **engram** para Linux automáticamente).
+> 2. Verifica que engram quedó instalado: `engram --version`.
+>    - Si dice "command not found", revisa la salida del instalador. Lo normal es
+>      que `~/.local/bin` no esté en el `PATH`: añade
+>      `export PATH="$HOME/.local/bin:$PATH"` al `~/.bashrc` del usuario y díselo.
+> 3. Avisa al usuario de que **reinicie Claude Code** (`/exit` y vuelve a abrir
+>    `claude`) para que carguen los plugins (superpowers, frontend-design,
+>    context7, engram) y el comando `/sync`.
+> 4. Resume en 3 líneas qué quedó instalado y para qué sirve cada plugin.
+>
+> No necesitas tocar nada a mano: todo está en `install.sh`. Si algún paso falla,
+> explica el error al usuario en lenguaje claro y propón el arreglo.
+
+---
+
 ## Requisitos
 
 1. **Claude Code instalado.** Si aún no lo tienes:
@@ -69,16 +92,15 @@ Como las skills están enlazadas (symlinks), se actualizan solas. Si cambia
 ## Memoria persistente (engram)
 
 El plugin **engram** ya viene activado, pero necesita un binario instalado en tu
-sistema. El instalador lo intenta automáticamente en Mac (con Homebrew). Si no,
-instálalo a mano:
+sistema. **El instalador lo hace por ti automáticamente:**
 
-- **Mac (Homebrew):**
+- **Linux:** descarga el release correcto (detecta tu arquitectura) y lo deja en
+  `~/.local/bin/engram`. Si ese directorio no está en tu `PATH`, el instalador te
+  lo avisa; añade esto a tu `~/.bashrc` y reabre la terminal:
   ```bash
-  brew install gentleman-programming/tap/engram
+  export PATH="$HOME/.local/bin:$PATH"
   ```
-- **Linux:** descarga el release `linux_amd64` desde
-  [github.com/Gentleman-Programming/engram/releases](https://github.com/Gentleman-Programming/engram/releases)
-  y déjalo en tu `PATH` (p. ej. `~/.local/bin/engram`, con permiso de ejecución).
+- **Mac:** lo instala con Homebrew (`brew install gentleman-programming/tap/engram`).
 
 Comprueba que está con `engram --version`. La primera vez, engram crea su base de
 datos local en `~/.engram/` automáticamente — no tienes que configurar nada más.

@@ -50,15 +50,47 @@ echo "==> skills y comandos enlazados"
 
 # 3) Binario de engram (memoria persistente). El plugin se activa solo, pero
 #    necesita este binario instalado. Best-effort: no detiene la instalación.
+install_engram_release() {
+  # Descarga el release adecuado (Linux, o Mac sin brew) y lo deja en ~/.local/bin.
+  local os arch ea tag ver url tmp
+  os="$(uname -s)"
+  case "$os" in Linux) os=linux ;; Darwin) os=darwin ;; *) echo "WARN: SO no soportado para auto-descarga de engram ($os)."; return 1 ;; esac
+  arch="$(uname -m)"
+  case "$arch" in x86_64|amd64) ea=amd64 ;; aarch64|arm64) ea=arm64 ;; *) echo "WARN: arquitectura no soportada ($arch)."; return 1 ;; esac
+  command -v curl >/dev/null 2>&1 || { echo "WARN: falta 'curl' para descargar engram."; return 1; }
+  tag="$(curl -fsSL https://api.github.com/repos/Gentleman-Programming/engram/releases/latest \
+        | grep -o '"tag_name"[^,]*' | head -1 | sed 's/.*"\(v[^"]*\)".*/\1/')"
+  [ -n "$tag" ] || { echo "WARN: no pude averiguar la última versión de engram."; return 1; }
+  ver="${tag#v}"
+  url="https://github.com/Gentleman-Programming/engram/releases/download/${tag}/engram_${ver}_${os}_${ea}.tar.gz"
+  tmp="$(mktemp -d)"
+  echo "==> Descargando engram ${tag} (${os}/${ea})..."
+  curl -fsSL "$url" -o "$tmp/engram.tar.gz" || { echo "WARN: fallo descargando $url"; rm -rf "$tmp"; return 1; }
+  tar -xzf "$tmp/engram.tar.gz" -C "$tmp" || { echo "WARN: fallo extrayendo el tarball."; rm -rf "$tmp"; return 1; }
+  local bin; bin="$(find "$tmp" -type f -name engram | head -1)"
+  [ -n "$bin" ] || { echo "WARN: no encontré el binario engram en el tarball."; rm -rf "$tmp"; return 1; }
+  mkdir -p "$HOME/.local/bin"
+  install -m 0755 "$bin" "$HOME/.local/bin/engram"
+  rm -rf "$tmp"
+  echo "==> engram instalado en ~/.local/bin/engram"
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) : ;;
+    *) echo "NOTA: ~/.local/bin no está en tu PATH. Añádelo a tu ~/.bashrc o ~/.zshrc:"
+       echo "      export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
+  esac
+}
+
 if command -v engram >/dev/null 2>&1; then
   echo "==> engram ya instalado ($(command -v engram))"
 elif [ "$(uname -s)" = "Darwin" ] && command -v brew >/dev/null 2>&1; then
   echo "==> Instalando engram con brew..."
   brew install gentleman-programming/tap/engram && echo "==> engram instalado" \
-    || echo "WARN: no se pudo instalar engram con brew; instálalo a mano (ver README)."
+    || install_engram_release || echo "WARN: instala engram a mano (ver README)."
 else
-  echo "WARN: falta el binario 'engram' (la memoria persistente no funcionará hasta instalarlo)."
-  echo "      Mira la sección 'Memoria persistente' del README para tu sistema."
+  install_engram_release || {
+    echo "WARN: falta el binario 'engram' (la memoria persistente no funcionará hasta instalarlo)."
+    echo "      Mira la sección 'Memoria persistente' del README para tu sistema."
+  }
 fi
 
 echo
